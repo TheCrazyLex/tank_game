@@ -1,0 +1,19 @@
+# Dependencies & logs
+node_modules
+npm-debug.log
+
+# Git
+.git
+.gitignore
+
+# Documentation & config
+docs/
+README.md
+
+# Dev/local config
+.DS_Store
+.envrc
+.nvmrc
+.dockerignore
+Dockerfile
+docker-compose.yml

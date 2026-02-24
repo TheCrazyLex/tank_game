@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tank Game</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="Tank Game canvas"></canvas>
+
+  <!-- UI overlays -->
+  <div id="ui">
+    <div id="hud" class="hidden" aria-live="polite">
+      <div class="hud-row">
+        <div class="hud-left">
+          <div class="hud-item"><span class="label">Lives</span> <span id="hudLives">—</span></div>
+          <div class="hud-item"><span class="label">HP</span> <span id="hudHP">—</span></div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-item"><span class="label">Item</span> <span id="hudPower" class="power-chips">—</span></div>
+          <div class="hud-item"><span class="label">Dash</span> <span id="hudDash">Ready</span></div>
+          <div class="hud-item"><span class="label">Ping</span> <span id="hudTimer">—</span></div>
+        </div>
+      </div>
+      <div class="hud-row">
+        <div class="hud-left subtle" id="hudHint"></div>
+      </div>
+    </div>
+
+    <div id="panel" class="panel">
+      <div id="panelBody"></div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

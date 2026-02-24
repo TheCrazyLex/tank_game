@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    // Type checking for JS files
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+
+    // Module settings (ES modules)
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2024",
+
+    // Path mappings for browser absolute imports
+    "baseUrl": ".",
+    "paths": {
+      "/shared/*": ["shared/*"]
+    },
+
+    // Strictness (start lenient, tighten over time)
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+
+    // Useful checks that aren't too noisy
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Allow importing .js files
+    "allowImportingTsExtensions": false,
+    "resolveJsonModule": true,
+
+    // Skip lib check for speed
+    "skipLibCheck": true
+  },
+  "include": ["types.d.ts", "server/**/*.js", "shared/**/*.js", "public/**/*.js"],
+  "exclude": ["node_modules"]
+}

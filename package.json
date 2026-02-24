@@ -1,0 +1,30 @@
+{
+  "name": "tank-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tank Game - web-based tank game built for 1v1 Versus over WebSockets.",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc",
+    "check": "npm run lint && npm run typecheck"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.3",
+    "@types/node": "^25.3.0",
+    "eslint": "^9.39.3",
+    "globals": "^17.3.0",
+    "typescript": "^5.9.3"
+  }
+}
