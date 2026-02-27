@@ -208,8 +208,6 @@ export class RoomManager {
         }
       }
 
-      this.leaveRoom(client);
-
       const room = this.getRoom(code);
       if (!room) {
         send(client.ws, { t: MSG.ERROR, message: 'Room not found.' });
@@ -227,6 +225,8 @@ export class RoomManager {
         send(client.ws, { t: MSG.ERROR, message: 'Match in progress. Please wait for it to end.' });
         return;
       }
+
+      this.leaveRoom(client);
 
       client.loadoutId = pickLoadout(loadoutId).id;
       room.addPlayer(client);
