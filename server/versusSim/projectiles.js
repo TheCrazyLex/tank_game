@@ -178,6 +178,7 @@ export function stepProjectiles(sim, dt) {
 
     const dx = p.vx * dt;
     const dy = p.vy * dt;
+    let bouncedThisSlice = false;
 
     // X
     p.x += dx;
@@ -191,10 +192,13 @@ export function stepProjectiles(sim, dt) {
       const stillSolid = (sim.tileAt(col.tx, col.ty) !== '.');
       if (stillSolid) {
         p.x -= dx;
-        if (p.bounces > 0) {
+        if (p.bounces > 0 || bouncedThisSlice) {
           p.vx = -p.vx;
-          p.bounces--;
-          sim.events.push({ type: 'bounce', x: p.x, y: p.y });
+          if (!bouncedThisSlice) {
+            p.bounces--;
+            bouncedThisSlice = true;
+            sim.events.push({ type: 'bounce', x: p.x, y: p.y });
+          }
         } else {
           if (p.explode > 0) explodeAt(sim, p.x, p.y, p.explode, p.ownerId, { damageTanks: p.splashDamagesTanks, damageDestruct: p.destructDmg || 1 });
           p._dead = true;
@@ -214,10 +218,13 @@ export function stepProjectiles(sim, dt) {
       const stillSolid = (sim.tileAt(col.tx, col.ty) !== '.');
       if (stillSolid) {
         p.y -= dy;
-        if (p.bounces > 0) {
+        if (p.bounces > 0 || bouncedThisSlice) {
           p.vy = -p.vy;
-          p.bounces--;
-          sim.events.push({ type: 'bounce', x: p.x, y: p.y });
+          if (!bouncedThisSlice) {
+            p.bounces--;
+            bouncedThisSlice = true;
+            sim.events.push({ type: 'bounce', x: p.x, y: p.y });
+          }
         } else {
           if (p.explode > 0) explodeAt(sim, p.x, p.y, p.explode, p.ownerId, { damageTanks: p.splashDamagesTanks, damageDestruct: p.destructDmg || 1 });
           p._dead = true;

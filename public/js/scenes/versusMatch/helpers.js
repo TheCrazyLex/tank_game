@@ -68,6 +68,7 @@ export function stepProjectile(world, p, dt, opts = null) {
   const sdt = dt / steps;
 
   for (let i = 0; i < steps; i++) {
+    let bouncedThisSlice = false;
     const dx = (p.vx || 0) * sdt;
     const dy = (p.vy || 0) * sdt;
 
@@ -84,9 +85,12 @@ export function stepProjectile(world, p, dt, opts = null) {
 
       if (col.hit) {
         p.x -= dx;
-        if ((p.bounces || 0) > 0) {
+        if ((p.bounces || 0) > 0 || bouncedThisSlice) {
           p.vx = -(p.vx || 0);
-          p.bounces--;
+          if (!bouncedThisSlice) {
+            p.bounces--;
+            bouncedThisSlice = true;
+          }
           p._bounced = true;
         } else {
           p._dead = true;
@@ -112,9 +116,12 @@ export function stepProjectile(world, p, dt, opts = null) {
 
       if (col.hit) {
         p.y -= dy;
-        if ((p.bounces || 0) > 0) {
+        if ((p.bounces || 0) > 0 || bouncedThisSlice) {
           p.vy = -(p.vy || 0);
-          p.bounces--;
+          if (!bouncedThisSlice) {
+            p.bounces--;
+            bouncedThisSlice = true;
+          }
           p._bounced = true;
         } else {
           p._dead = true;
@@ -188,6 +195,7 @@ export function predictLocalTank(world, t, dt, keys, aim, dashPressed, shootPres
   t.fireCd = Math.max(0, (t.fireCd || 0) - dt);
   t.dashCd = Math.max(0, (t.dashCd || 0) - dt);
   t.dashBoostT = Math.max(0, (t.dashBoostT || 0) - dt);
+  t.speedBoostT = Math.max(0, (t.speedBoostT || 0) - dt);
   t.overclockT = Math.max(0, (t.overclockT || 0) - dt);
   t.shieldT = Math.max(0, (t.shieldT || 0) - dt);
   if (t.shieldT <= 0) t.shield = 0;
